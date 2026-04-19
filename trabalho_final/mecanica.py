@@ -12,7 +12,7 @@ estado_do_jogo = {
 def criar_tabuleiro(linhas: int = 6, colunas: int = 7) -> list:
     return [['*' for _ in range(colunas)] for _ in range(linhas)]
 
-def coluna_cheia(coluna: int, estado: dict):
+def coluna_cheia(coluna: int, estado: dict) -> bool:
     tabuleiro = estado["tabuleiro"]
     return tabuleiro[0][coluna] != '*'
 
@@ -39,7 +39,7 @@ def soltar_bola(coluna: int, estado: dict):
     
     return None
 
-def verificar_vitoria(estado):
+def verificar_vitoria(estado) -> bool:
     player = estado["jogador_atual"]
     linhas = estado["linhas"]
     colunas = estado["colunas"]
@@ -86,7 +86,7 @@ def verificar_vitoria(estado):
 
     return False
 
-def get_espacos_vazios(estado: dict):
+def get_espacos_vazios(estado: dict) -> list:
     colunas = estado["colunas"]
     linhas = estado["linhas"]
     tabuleiro = estado["tabuleiro"]
@@ -111,7 +111,7 @@ def checar_termino_e_vencedor(estado: dict) -> bool:
         return True
     return False
 
-def computador(estado: dict):   
+def computador(estado: dict) -> int:   
     espacos_vazios = get_espacos_vazios(estado)   
     if len(espacos_vazios) == 0:
         return None   
@@ -129,7 +129,7 @@ def get_estado_do_jogo() -> dict:
     """Retorna o estado atual do jogo."""
     return estado_do_jogo
 
-def iniciar_jogo(linhas: int = 6, colunas: int = 7):
+def iniciar_jogo(linhas: int = 6, colunas: int = 7) -> dict:
     estado_do_jogo["linhas"] = linhas
     estado_do_jogo["colunas"] = colunas
     estado_do_jogo["tabuleiro"] = criar_tabuleiro(linhas, colunas)
